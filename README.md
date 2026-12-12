@@ -36,45 +36,11 @@ Suit letters are `h` for hearts, `d` for diamonds, `c` for clubs, and `s` for sp
 - Windows
 - .NET 11 SDK to build or run from source
 
-## Run
-
-From the repository root:
-
-```powershell
-dotnet run --project .\src\SnapCards.csproj
-```
-
-## Build
-
-```powershell
-dotnet build .\src\SnapCards.csproj
-```
-
 ## Releases and updates
 
-SnapCards checks the public GitHub Releases page for `Demotron/SnapCards`. To publish an update:
-
-1. Set the `<Version>` in `src/SnapCards.csproj` and create a matching stable release tag, such as `v1.0.1`.
-2. Publish the self-contained Windows x64 app and zip the **contents** of the publish directory so `SnapCards.exe` is at
-   the ZIP root:
-
-   ```powershell
-   dotnet publish .\src\SnapCards.csproj -c Release -r win-x64 --self-contained true -o .\publish
-   Compress-Archive -Path .\publish\* -DestinationPath .\SnapCards-win-x64.zip -Force
-   ```
-
-3. Attach `SnapCards-win-x64.zip` to the matching public GitHub release.
+SnapCards checks the public GitHub Releases page for `Demotron/SnapCards-Releases`.
 
 In Settings, **Check for updates** finds a newer release and **Install** downloads and applies it, then restarts
 SnapCards. The app verifies the ZIP against GitHub's SHA-256 release-asset digest. Self-updates require SnapCards to be
 installed in a folder the current user can write to; an installation under `Program Files` needs a regular installer
 instead.
-
-## Tests
-
-The reference-image tests cover supported DriveHUD 2 and Holdem Manager 3 screenshots, including different hand sizes
-and board layouts.
-
-```powershell
-dotnet test .\tests\SnapCardsTests\SnapCardsTests.csproj
-```
